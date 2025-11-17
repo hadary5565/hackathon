@@ -1,0 +1,33 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: voting-app-ingress
+  namespace: voting-app
+spec:
+  ingressClassName: nginx
+  defaultBackend:
+    service:
+      name: vote # נתב ל-Vote Service כברירת מחדל
+      port:
+        number: 80
+  rules:
+  - host: vote.local # שם הדומיין
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: vote 
+            port:
+              number: 80
+  - host: result.local # שם הדומיין
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: result # שם השירות הפנימי
+            port:
+              number: 80
